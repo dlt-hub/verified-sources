@@ -1,3 +1,6 @@
+from dlt.sources.credentials import GcpServiceAccountCredentials
+from sources.google_sheets.helpers.data_processing import ParsedRange
+
 from typing import Tuple
 
 import pytest
@@ -580,8 +583,64 @@ def test_invalid_range():
     assert "Unable to parse range: NamedRangeNotExists" in str(py_ex.value)
 
 
-def test_auto_header_names():
-    pass
+def test_auto_header_names(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep both values when distinct headers normalize to the same name."""
+    sheet = "normalized_collision"
+    headers = ["Order ID", "order_id", "nominal"]
+    values = [headers, ["P001", "EXT-9001", 18000], ["P002", "EXT-9002", 25000]]
+    data_range = ParsedRange.parse_range(f"{sheet}!A1:C3")
+    meta_range = ParsedRange.parse_range(f"{sheet}!A1:C2")
+    header_cells = [
+        {"effectiveValue": {"stringValue": name}, "formattedValue": name}
+        for name in headers
+    ]
+    metadata = {
+        "sheets": [
+            {
+                "properties": {"title": sheet},
+                "data": [{"rowData": [{"values": header_cells}, {"values": [{}, {}, {}]}]}],
+            }
+        ]
+    }
+
+    monkeypatch.setattr("sources.google_sheets.api_auth", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        "sources.google_sheets.api_calls.get_known_range_names",
+        lambda *args, **kwargs: ([sheet], [], "Test spreadsheet"),
+    )
+    monkeypatch.setattr(
+        "sources.google_sheets.api_calls.get_data_for_ranges",
+        lambda *args, **kwargs: [(sheet, data_range, meta_range, values)],
+    )
+    monkeypatch.setattr(
+        "sources.google_sheets.api_calls.get_meta_for_ranges",
+        lambda *args, **kwargs: metadata,
+    )
+
+    source = google_spreadsheet(
+        spreadsheet_url_or_id="test-spreadsheet",
+        range_names=[sheet],
+        credentials=GcpServiceAccountCredentials(
+            project_id="test-project",
+            client_email="test@example.com",
+            private_key="fake-key",
+        ),
+        get_named_ranges=False,
+    )
+    pipeline = dlt.pipeline(
+        destination="duckdb", dataset_name="test_auto_header_names", dev_mode=True
+    )
+    assert_load_info(pipeline.run(source))
+    with pipeline.sql_client() as client:
+        with client.execute_query(
+            "SELECT col_1, col_2, CAST(col_3 AS VARCHAR) "
+            "FROM normalized_collision ORDER BY col_1"
+        ) as cursor:
+            assert list(cursor.fetchall()) == [
+                ("Order ID", "order_id", "nominal"),
+                ("P001", "EXT-9001", "18000"),
+                ("P002", "EXT-9002", "25000"),
+            ]
 
 
 def test_table_rename() -> None:
