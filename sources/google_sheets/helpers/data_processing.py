@@ -155,7 +155,7 @@ def get_range_headers(headers_metadata: List[DictStrAny], range_name: str) -> Li
                     return None
         else:
             logger.warning(
-                f"In range {range_name}, header at position {idx+1} is not missing!"
+                f"In range {range_name}, header at position {idx+1} is missing!"
             )
             return None
         headers.append(header_val)
