@@ -5,6 +5,7 @@ import dlt
 from datetime import date  # noqa: I251
 from dlt.common.pipeline import LoadInfo
 from sources.google_sheets import google_spreadsheet
+from sources.google_sheets.helpers.data_processing import ParsedRange
 from tests.utils import (
     ALL_DESTINATIONS,
     assert_load_info,
@@ -77,6 +78,12 @@ ALL_TABLES_LOADED = {
     "trailing_empty_col_date",
 }
 
+def test_parse_range_with_ampersand_in_sheet_name() -> None:
+    parsed = ParsedRange.parse_range("'Kopi & Roti'!A1:C3")
+
+    assert parsed == ParsedRange("Kopi & Roti", "A", 1, "C", 3)
+    metadata_range = parsed._replace(end_row=2)
+    assert str(metadata_range) == "'Kopi & Roti'!A1:C2"
 
 def test_single_explicit_range_load() -> None:
     """
