@@ -78,12 +78,14 @@ ALL_TABLES_LOADED = {
     "trailing_empty_col_date",
 }
 
+
 def test_parse_range_with_ampersand_in_sheet_name() -> None:
     parsed = ParsedRange.parse_range("'Kopi & Roti'!A1:C3")
 
     assert parsed == ParsedRange("Kopi & Roti", "A", 1, "C", 3)
     metadata_range = parsed._replace(end_row=2)
     assert str(metadata_range) == "'Kopi & Roti'!A1:C2"
+
 
 def test_single_explicit_range_load() -> None:
     """
