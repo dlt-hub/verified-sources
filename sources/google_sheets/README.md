@@ -1,5 +1,16 @@
 # Google Sheets
 
+## Changelog
+
+### 1.0.0
+**Upgrade**: unversioned copies cannot be upgraded reliably because they may
+originate from different commits. Back up existing data and configuration,
+initialize the new source in a fresh project, restore the configuration,
+and reload the spreadsheet into a new dataset before switching over.
+The source performs full loads and has no incremental cursor state to migrate.
+- fixed `google_spreadsheet`: accept A1 ranges for sheet names containing
+  ampersands and quote those names in metadata requests.
+
 ## Prepare your data
 
 We recommend to to use [Named Ranges](link to gsheets) to indicate which data should be extracted from a particular spreadsheet and this is how this source
