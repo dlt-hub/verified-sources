@@ -81,7 +81,7 @@ you may need to reduce the workers accordingly.
 
     - For pdf parsing:
 
-      `pip install PyPDF2`
+      `pip install pypdf`
 
 1. Once the pipeline has finished running, you can verify that everything loaded correctly by using
    the following command:
