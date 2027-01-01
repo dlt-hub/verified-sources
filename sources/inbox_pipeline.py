@@ -1,7 +1,7 @@
 from typing import Any, Dict, Iterator, Sequence
 
 import dlt
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 try:
     from .inbox import FileItemDict, inbox_source  # type: ignore

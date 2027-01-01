@@ -105,7 +105,7 @@ def test_load_messages() -> None:
 
 def test_parse_pdf() -> None:
     from typing import Iterator, Sequence, Dict, Any
-    from PyPDF2 import PdfReader
+    from pypdf import PdfReader
 
     @dlt.transformer(primary_key="file_hash", write_disposition="merge")
     def pdf_to_text(file_items: Sequence[FileItemDict]) -> Iterator[Dict[str, Any]]:

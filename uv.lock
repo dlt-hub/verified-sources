@@ -1218,7 +1218,7 @@ dev = [
     { name = "pandas-stubs" },
     { name = "pendulum" },
     { name = "psycopg2-binary" },
-    { name = "pypdf2" },
+    { name = "pypdf" },
     { name = "pytest" },
     { name = "pytest-forked" },
     { name = "pytest-mock" },
@@ -1327,7 +1327,7 @@ dev = [
     { name = "pandas-stubs", specifier = ">=2.0.0,<3" },
     { name = "pendulum", specifier = ">=3.0.0,<4" },
     { name = "psycopg2-binary", specifier = ">=2.9.9" },
-    { name = "pypdf2", specifier = ">=3.0.1,<4" },
+    { name = "pypdf", specifier = ">=7.4.2,<8" },
     { name = "pytest", specifier = ">=7.2.0,<8" },
     { name = "pytest-forked", specifier = ">=1.6.0,<2" },
     { name = "pytest-mock", specifier = ">=3.12.0,<4" },
@@ -4504,12 +4504,15 @@ wheels = [
 ]
 
 [[package]]
-name = "pypdf2"
-version = "3.0.1"
+name = "pypdf"
+version = "7.4.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9f/bb/18dc3062d37db6c491392007dfd1a7f524bb95886eb956569ac38a23a784/PyPDF2-3.0.1.tar.gz", hash = "sha256:a74408f69ba6271f71b9352ef4ed03dc53a31aa404d29b5d31f53bfecfee1440", size = 227419, upload-time = "2022-12-31T10:36:13.13Z" }
+dependencies = [
+    { name = "typing-extensions", version = "4.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/34/eb/29d0fc2724ebf0d78be78e6d3f48b2eb3bb44440136b666a0becc2ce99b9/pypdf-7.4.2.tar.gz", hash = "sha256:f1051628b0743fbbb547b7d2a2cfac8a66dafd038605502b8a0f5fd815ce9f59", size = 7301874, upload-time = "2026-12-19T09:25:11.256Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8e/5e/c86a5643653825d3c913719e788e41386bee415c2b87b4f955432f2de6b2/pypdf2-3.0.1-py3-none-any.whl", hash = "sha256:d16e4205cfee272fbdc0568b68d82be796540b1537508cef59388f839c191928", size = 232572, upload-time = "2022-12-31T10:36:10.327Z" },
+    { url = "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl", hash = "sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7", size = 441183, upload-time = "2026-12-19T09:25:08.781Z" },
 ]
 
 [[package]]
